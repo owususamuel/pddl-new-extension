@@ -1,0 +1,41 @@
+# Git files
+.git/
+.gitignore
+.gitattributes
+
+# Development files
+.vscode-test/
+.vscode/
+*.vsix
+tsconfig.json
+pnpm-lock.yaml
+
+# Source files (compiled output is in out/)
+src/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# CMake build artifacts (keep only what's needed to run)
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/*.d
+**/*.o
+**/*.a
+
+# Generated files
+*.plan
+examples/**/*.plan
+
+# Documentation for developers (keep user docs)
+setup-planner-*.sh
+setup-planner-*.ps1
+
+# macOS
+.DS_Store
+

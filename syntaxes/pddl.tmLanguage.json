@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PDDL",
+  "scopeName": "source.pddl",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#sections"
+    },
+    {
+      "include": "#requirements"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.pddl",
+          "match": ";.*$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pddl",
+          "match": "\\b(define|domain|problem|either|exists|forall|when|and|or|not|imply)\\b"
+        },
+        {
+          "name": "keyword.other.pddl",
+          "match": "(?<=\\()(:action|:durative-action|:derived|:event|:process)\\b"
+        },
+        {
+          "name": "storage.type.pddl",
+          "match": "(?<=\\()(:domain|:requirements|:types|:constants|:predicates|:functions|:constraints|:structure|:init|:goal|:metric|:objects|:parameters|:precondition|:condition|:effect|:duration|:invariant)\\b"
+        }
+      ]
+    },
+    "sections": {
+      "patterns": [
+        {
+          "name": "entity.name.section.pddl",
+          "match": "(?<=\\()(:predicates|:functions|:types|:objects|:init|:goal|:metric)\\b"
+        }
+      ]
+    },
+    "requirements": {
+      "patterns": [
+        {
+          "name": "constant.language.pddl",
+          "match": ":[a-zA-Z][a-zA-Z0-9-]*"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pddl",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.pddl",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.pddl",
+          "match": "\\b[0-9]+\\.?[0-9]*\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.parameter.pddl",
+          "match": "\\?[a-zA-Z][a-zA-Z0-9_-]*"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pddl",
+          "match": "\\b(\\+|\\-|\\*|\\/|=|>|<|>=|<=|increase|decrease|scale-up|scale-down|assign|minimize|maximize|at\\s+start|at\\s+end|over\\s+all)\\b"
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,18 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+tsconfig.json
+node_modules/**
+pnpm-lock.yaml
+setup-planner-macos.sh
+BUILD.md
+*.log
+
+# Include important files
+!README.md
+!ThirdPartyNotices.txt
+
+# Include planners directory with all binaries
+!planners/**
+

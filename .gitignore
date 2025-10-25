@@ -1,0 +1,21 @@
+node_modules/
+out/
+*.vsix
+.DS_Store
+.vscode-test/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generated plan files
+*.plan
+
+# Keep planner directories but ignore their contents initially
+planners/win32/*
+planners/darwin/*
+!planners/win32/.gitkeep
+!planners/darwin/.gitkeep
+!planners/SETUP.md

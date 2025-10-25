@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PDDL Plan",
+  "scopeName": "source.pddl-plan",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#headers" },
+    { "include": "#timestamped-actions" },
+    { "include": "#simple-actions" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.plan",
+          "match": ";.*$"
+        }
+      ]
+    },
+    "headers": {
+      "patterns": [
+        {
+          "name": "keyword.control.header.plan",
+          "match": "^;;!.*$"
+        },
+        {
+          "name": "keyword.control.metric.plan",
+          "match": "^;\\s*(Makespan|Metric|cost|Plan length|Total cost):.*$",
+          "captures": {
+            "1": { "name": "keyword.other.metric.plan" }
+          }
+        }
+      ]
+    },
+    "timestamped-actions": {
+      "patterns": [
+        {
+          "name": "meta.action.timestamped.plan",
+          "match": "^\\s*([0-9]+\\.[0-9]{3,}):\\s*(\\()\\s*([a-zA-Z][a-zA-Z0-9_-]*)\\s*([^)]*)\\s*(\\))",
+          "captures": {
+            "1": { "name": "constant.numeric.timestamp.plan" },
+            "2": { "name": "punctuation.definition.action.begin.plan" },
+            "3": { "name": "entity.name.function.action.plan" },
+            "4": { "name": "variable.parameter.action.plan" },
+            "5": { "name": "punctuation.definition.action.end.plan" }
+          }
+        }
+      ]
+    },
+    "simple-actions": {
+      "patterns": [
+        {
+          "name": "meta.action.simple.plan",
+          "match": "(\\()\\s*([a-zA-Z][a-zA-Z0-9_-]*)\\s*([^)]*)\\s*(\\))",
+          "captures": {
+            "1": { "name": "punctuation.definition.action.begin.plan" },
+            "2": { "name": "entity.name.function.action.plan" },
+            "3": { "name": "variable.parameter.action.plan" },
+            "4": { "name": "punctuation.definition.action.end.plan" }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.plan",
+          "match": "\\b[0-9]+\\.?[0-9]*\\b"
+        }
+      ]
+    }
+  }
+}
+
+

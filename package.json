@@ -1,0 +1,119 @@
+{
+  "name": "simple-pddl",
+  "displayName": "Simple PDDL",
+  "description": "A simple PDDL extension with automatic planner setup (macOS/Linux: Fast Downward, Windows: Pyperplan auto-install)",
+  "version": "1.0.1",
+  "publisher": "pddl",
+  "author": "Samuel Owusu (https://github.com/owususamuel)",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:pddl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "pddl",
+        "aliases": [
+          "PDDL",
+          "pddl"
+        ],
+        "extensions": [
+          ".pddl"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "pddl-plan",
+        "aliases": [
+          "PDDL Plan"
+        ],
+        "extensions": [
+          ".plan"
+        ],
+        "icon": {
+          "light": "./resources/icons/plan-light.svg",
+          "dark": "./resources/icons/plan-dark.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pddl",
+        "scopeName": "source.pddl",
+        "path": "./syntaxes/pddl.tmLanguage.json"
+      },
+      {
+        "language": "pddl-plan",
+        "scopeName": "source.pddl-plan",
+        "path": "./syntaxes/pddl-plan.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pddl.runPlanner",
+        "title": "PDDLsam: Run Planner"
+      },
+      {
+        "command": "pddl.visualize",
+        "title": "PDDLsam: Visualize Domain & Problem"
+      },
+      {
+        "command": "pddl.learnPddl",
+        "title": "PDDLsam: Learn PDDL"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "pddl.runPlanner",
+          "when": "editorLangId == pddl"
+        },
+        {
+          "command": "pddl.visualize",
+          "when": "editorLangId == pddl"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pddl.runPlanner",
+          "when": "resourceExtname == .pddl",
+          "group": "navigation"
+        },
+        {
+          "command": "pddl.visualize",
+          "when": "resourceExtname == .pddl",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "24.7.2",
+    "@types/vscode": "1.105.0",
+    "@vscode/vsce": "3.6.2",
+    "esbuild": "0.25.10",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@10.18.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/simple-pddl-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/simple-pddl-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/simple-pddl-extension#readme"
+}
